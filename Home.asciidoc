@@ -1,0 +1,112 @@
+Welcome to the kvm-error wiki!
+
+
+ubuntu@ubuntu-HP-ProBook-430-G3:~$ sudo apt -y install bridge-utils cpu-checker libvirt-clients libvirt-daemon qemu qemu-kvm
+
+ubuntu@ubuntu-HP-ProBook-430-G3:~$ kvm-ok
+INFO: Your CPU does not support KVM extensions
+INFO: For more detailed results, you should run this as root
+HINT:   sudo /usr/sbin/kvm-ok
+
+ubuntu@ubuntu-HP-ProBook-430-G3:~$ sudo /usr/sbin/kvm-ok
+INFO: Your CPU does not support KVM extensions
+KVM acceleration can NOT be used
+
+ubuntu@ubuntu-HP-ProBook-430-G3:~$ egrep -c ' lm ' /proc/cpuinfo
+4
+ubuntu@ubuntu-HP-ProBook-430-G3:~$ uname -m
+x86_64
+
+ubuntu@ubuntu-HP-ProBook-430-G3:~$ sudo apt install cpu-checker
+
+
+ubuntu@ubuntu-HP-ProBook-430-G3:~$ sudo apt install -y qemu qemu-kvm libvirt-daemon libvirt-clients bridge-utils virt-manager
+
+ubuntu@ubuntu-HP-ProBook-430-G3:~$ sudo adduser `ubuntu` libvirt
+ubuntu: command not found
+adduser: The group `libvirt' already exists.
+ubuntu@ubuntu-HP-ProBook-430-G3:~$ sudo adduser `ubuntu1` libvirt
+ubuntu1: command not found
+adduser: The group `libvirt' already exists.
+ubuntu@ubuntu-HP-ProBook-430-G3:~$ sudo adduser `id -un` libvirt
+The user `ubuntu' is already a member of `libvirt'.
+ubuntu@ubuntu-HP-ProBook-430-G3:~$ id-un
+id-un: command not found
+ubuntu@ubuntu-HP-ProBook-430-G3:~$ id -un
+ubuntu
+ubuntu@ubuntu-HP-ProBook-430-G3:~$ sudo adduser `id -un` kvm
+Adding user `ubuntu' to group `kvm' ...
+Adding user ubuntu to group kvm
+Done.
+ubuntu@ubuntu-HP-ProBook-430-G3:~$ virsh list --all
+ Id   Name   State
+--------------------
+
+
+ubuntu@ubuntu-HP-ProBook-430-G3:~$ sudo systemctl enable --now libvirtd
+ubuntu@ubuntu-HP-ProBook-430-G3:~$ lsmod | grep -i kvm
+ubuntu@ubuntu-HP-ProBook-430-G3:~$ sudo lsmod | grep -i kvm
+ubuntu@ubuntu-HP-ProBook-430-G3:~$ getent group libvirt
+libvirt:x:134:ubuntu
+ubuntu@ubuntu-HP-ProBook-430-G3:~$ sudo systemctl enable libvirtd.service
+ubuntu@ubuntu-HP-ProBook-430-G3:~$ sudo systemctl start libvirtd.service
+
+ubuntu@ubuntu-HP-ProBook-430-G3:~$ sudo usermod -a -G libvirt $USER
+ubuntu@ubuntu-HP-ProBook-430-G3:~$ sudo systemctl restart libvirtd.service
+ubuntu@ubuntu-HP-ProBook-430-G3:~$ sudo systemctl start libvirtd.service
+ubuntu@ubuntu-HP-ProBook-430-G3:~$ sudo systemctl status libvirtd.service
+● libvirtd.service - Virtualization daemon
+     Loaded: loaded (/lib/systemd/system/libvirtd.service; enabled; vendor pres>
+     Active: active (running) since Tue 2022-10-18 21:11:23 IST; 6s ago
+TriggeredBy: ● libvirtd.socket
+             ● libvirtd-admin.socket
+             ● libvirtd-ro.socket
+       Docs: man:libvirtd(8)
+             https://libvirt.org
+   Main PID: 15620 (libvirtd)
+      Tasks: 19 (limit: 32768)
+     Memory: 31.1M
+     CGroup: /system.slice/libvirtd.service
+             ├─13662 /usr/sbin/dnsmasq --conf-file=/var/lib/libvirt/dnsmasq/def>
+             ├─13663 /usr/sbin/dnsmasq --conf-file=/var/lib/libvirt/dnsmasq/def>
+             └─15620 /usr/sbin/libvirtd
+
+Oct 18 21:11:22 ubuntu-HP-ProBook-430-G3 systemd[1]: Starting Virtualization da>
+Oct 18 21:11:23 ubuntu-HP-ProBook-430-G3 systemd[1]: Started Virtualization dae>
+Oct 18 21:11:23 ubuntu-HP-ProBook-430-G3 dnsmasq[13662]: read /etc/hosts - 7 ad>
+Oct 18 21:11:23 ubuntu-HP-ProBook-430-G3 dnsmasq[13662]: read /var/lib/libvirt/>
+Oct 18 21:11:23 ubuntu-HP-ProBook-430-G3 dnsmasq-dhcp[13662]: read /var/lib/lib>
+ubuntu@ubuntu-HP-ProBook-430-G3:~$ gksudo virt-manager
+
+Command 'gksudo' not found, did you mean:
+
+  command 'gfsudo' from deb gfarm-client (2.7.15+dfsg-1)
+
+Try: sudo apt install <deb name>
+
+ubuntu@ubuntu-HP-ProBook-430-G3:~$ ps ax | grep libvirt:
+  15755 pts/0    S+     0:00 grep --color=auto libvirt:
+
+ubuntu@ubuntu-HP-ProBook-430-G3:~$ ls -l /var/run/libvirt/libvirt-sock
+srw-rw---- 1 root libvirt 0 Oct 18 21:01 /var/run/libvirt/libvirt-sock
+
+ubuntu@ubuntu-HP-ProBook-430-G3:~$ sudo ls -la /var/run/libvirt/libvirt-sock
+srw-rw---- 1 root libvirt 0 Oct 18 21:01 /var/run/libvirt/libvirt-sock
+
+ubuntu@ubuntu-HP-ProBook-430-G3:~$ sudo chmod +x  /var/run/libvirt/libvirt-sock
+
+ubuntu@ubuntu-HP-ProBook-430-G3:~$ sudo ls -la /var/run/libvirt/libvirt-sock
+srwxrwx--x 1 root libvirt 0 Oct 18 21:01 /var/run/libvirt/libvirt-sock
+
+ubuntu@ubuntu-HP-ProBook-430-G3:~$ newgrp libvirt
+
+ubuntu@ubuntu-HP-ProBook-430-G3:~$ virt-manager
+
+ubuntu@ubuntu-HP-ProBook-430-G3:~$ getent group libvirt
+libvirt:x:134:ubuntu
+
+ubuntu@ubuntu-HP-ProBook-430-G3:~$ sudo apt install libvirt-daemon-system
+
+ubuntu@ubuntu-HP-ProBook-430-G3:~$ sudo systemctl start libvirtd
+
+ubuntu@ubuntu-HP-ProBook-430-G3:~$ virt-manager
