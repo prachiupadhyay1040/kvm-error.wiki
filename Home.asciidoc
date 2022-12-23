@@ -30,8 +30,6 @@ ubuntu1: command not found
 adduser: The group `libvirt' already exists.
 ubuntu@ubuntu-HP-ProBook-430-G3:~$ sudo adduser `id -un` libvirt
 The user `ubuntu' is already a member of `libvirt'.
-ubuntu@ubuntu-HP-ProBook-430-G3:~$ id-un
-id-un: command not found
 ubuntu@ubuntu-HP-ProBook-430-G3:~$ id -un
 ubuntu
 ubuntu@ubuntu-HP-ProBook-430-G3:~$ sudo adduser `id -un` kvm
